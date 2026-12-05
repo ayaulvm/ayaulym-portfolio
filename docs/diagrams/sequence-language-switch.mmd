@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as app.js
+    participant S as localStorage
+    participant I as i18n/xx.js
+    V->>B: Open any page
+    B->>A: DOMContentLoaded
+    A->>S: read "lang"
+    S-->>A: kk | ru | en | empty
+    alt empty
+        A->>A: use navigator.language, fallback en
+    end
+    A->>I: get dictionary for lang
+    I-->>A: key/value texts
+    A->>B: fill data-i18n texts, title, meta description, html lang
+    V->>B: Click language button (KK / RU / EN)
+    B->>A: click event
+    A->>S: save "lang"
+    A->>I: get new dictionary
+    A->>B: re-render same page, update ?lang in URL

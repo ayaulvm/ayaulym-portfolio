@@ -1,0 +1,36 @@
+classDiagram
+    class Page {
+      +html file
+      +data-i18n attributes
+    }
+    class AppJS {
+      +detectLanguage()
+      +setLanguage(code)
+      +applyTranslations()
+      +updateMeta()
+      +initNav()
+    }
+    class LanguageStore {
+      +get()
+      +set(code)
+    }
+    class Dictionary {
+      +kk
+      +ru
+      +en
+    }
+    class ProjectsData {
+      +name
+      +description (kk/ru/en)
+      +githubUrl
+    }
+    class Stylesheet {
+      +CSS variables
+      +responsive layout
+      +focus styles
+    }
+    Page --> AppJS : loads
+    Page --> Stylesheet : uses
+    AppJS --> LanguageStore : reads/writes
+    AppJS --> Dictionary : reads
+    Page --> ProjectsData : projects page only
